@@ -1,0 +1,571 @@
+table: obt_sc_m_contratos
+layer: gold
+description: One Big Table (OBT) para análise de contratos públicos de Santa Catarina
+created_at: '2025-10-20T14:29:00.145175'
+row_count: 802673
+lineage:
+  sources:
+  - contratos
+  - empresas
+  - compras
+  - sancoes_consolidado
+  - empresas_qsa
+  - empresas_cnaes_secundarios
+  description: OBT criada através de JOINs das tabelas Silver, enriquecida com flags
+    de qualidade e métricas agregadas
+columns:
+- name: numero_controle_pncp
+  type: VARCHAR
+  nullable: true
+  description: Número de controle PNCP do contrato
+  silver_source: contratos
+  description_source: api_pncp
+- name: numero_controle_pncp_compra
+  type: VARCHAR
+  nullable: true
+  description: Número de controle PNCP usado como parâmetro da requisição
+  silver_source: contratos
+  description_source: derivada
+- name: sequencial_contrato
+  type: BIGINT
+  nullable: true
+  description: Coluna 'sequencial_contrato' (tipo BIGINT)
+  silver_source: contratos
+  description_source: generico
+- name: ano_contrato
+  type: BIGINT
+  nullable: true
+  description: Coluna 'ano_contrato' (tipo BIGINT)
+  silver_source: contratos
+  description_source: generico
+- name: data_assinatura_dt
+  type: DATE
+  nullable: true
+  description: Data de assinatura do contrato
+  silver_source: contratos
+  description_source: api_pncp
+- name: data_vigencia_inicio_dt
+  type: DATE
+  nullable: true
+  description: Data de início de vigência
+  silver_source: contratos
+  description_source: api_pncp
+- name: data_vigencia_fim_dt
+  type: DATE
+  nullable: true
+  description: Data de término de vigência
+  silver_source: contratos
+  description_source: api_pncp
+- name: data_publicacao_pncp_contrato_ts
+  type: TIMESTAMP
+  nullable: true
+  description: Coluna 'data_publicacao_pncp_contrato_ts' (tipo TIMESTAMP)
+  silver_source: contratos
+  description_source: generico
+- name: data_atualizacao_contrato_ts
+  type: TIMESTAMP
+  nullable: true
+  description: Coluna 'data_atualizacao_contrato_ts' (tipo TIMESTAMP)
+  silver_source: contratos
+  description_source: generico
+- name: data_atualizacao_global_contrato_ts
+  type: TIMESTAMP
+  nullable: true
+  description: Coluna 'data_atualizacao_global_contrato_ts' (tipo TIMESTAMP)
+  silver_source: contratos
+  description_source: generico
+- name: data_abertura_proposta_ts
+  type: TIMESTAMP
+  nullable: true
+  description: Coluna 'data_abertura_proposta_ts' (tipo TIMESTAMP)
+  silver_source: contratos
+  description_source: generico
+- name: data_encerramento_proposta_ts
+  type: TIMESTAMP
+  nullable: true
+  description: Coluna 'data_encerramento_proposta_ts' (tipo TIMESTAMP)
+  silver_source: contratos
+  description_source: generico
+- name: data_publicacao_pncp_compra_ts
+  type: TIMESTAMP
+  nullable: true
+  description: Coluna 'data_publicacao_pncp_compra_ts' (tipo TIMESTAMP)
+  silver_source: contratos
+  description_source: generico
+- name: data_inclusao_compra_ts
+  type: TIMESTAMP
+  nullable: true
+  description: Coluna 'data_inclusao_compra_ts' (tipo TIMESTAMP)
+  silver_source: contratos
+  description_source: generico
+- name: data_atualizacao_compra_ts
+  type: TIMESTAMP
+  nullable: true
+  description: Coluna 'data_atualizacao_compra_ts' (tipo TIMESTAMP)
+  silver_source: contratos
+  description_source: generico
+- name: data_atualizacao_global_compra_ts
+  type: TIMESTAMP
+  nullable: true
+  description: Coluna 'data_atualizacao_global_compra_ts' (tipo TIMESTAMP)
+  silver_source: contratos
+  description_source: generico
+- name: orgao_cnpj
+  type: VARCHAR
+  nullable: true
+  description: CNPJ do órgão contratante
+  silver_source: contratos/compras
+  description_source: api_pncp
+- name: orgao_razao_social
+  type: VARCHAR
+  nullable: true
+  description: Razão social do órgão contratante
+  silver_source: contratos/compras
+  description_source: api_pncp
+- name: orgao_poder_id
+  type: VARCHAR
+  nullable: true
+  description: 'Código do poder: L=Legislativo, E=Executivo, J=Judiciário'
+  silver_source: contratos/compras
+  description_source: api_pncp
+- name: orgao_esfera_id
+  type: VARCHAR
+  nullable: true
+  description: 'Código da esfera: F=Federal, E=Estadual, M=Municipal, D=Distrital'
+  silver_source: contratos/compras
+  description_source: api_pncp
+- name: unidade_uf_sigla
+  type: VARCHAR
+  nullable: true
+  description: Sigla da UF da unidade
+  silver_source: contratos/compras
+  description_source: api_pncp
+- name: unidade_municipio_nome
+  type: VARCHAR
+  nullable: true
+  description: Nome do município da unidade
+  silver_source: contratos/compras
+  description_source: api_pncp
+- name: unidade_codigo_ibge
+  type: VARCHAR
+  nullable: true
+  description: Código IBGE do município
+  silver_source: contratos/compras
+  description_source: api_pncp
+- name: ni_fornecedor
+  type: VARCHAR
+  nullable: true
+  description: Número de identificação do fornecedor (CPF/CNPJ)
+  silver_source: contratos
+  description_source: api_pncp
+- name: tipo_doc_fornecedor
+  type: VARCHAR
+  nullable: true
+  description: 'Tipo de documento: F=Pessoa Física (CPF 11 dígitos), J=Pessoa Jurídica
+    (CNPJ 14 dígitos), OUTRO=inválido'
+  silver_source: contratos
+  description_source: derivada
+- name: nome_razao_social_fornecedor
+  type: VARCHAR
+  nullable: true
+  description: Nome ou razão social do fornecedor
+  silver_source: contratos
+  description_source: api_pncp
+- name: tipo_instrumento_convocatorio_nome
+  type: VARCHAR
+  nullable: true
+  description: Coluna 'tipo_instrumento_convocatorio_nome' (tipo VARCHAR)
+  silver_source: contratos
+  description_source: generico
+- name: orcamento_sigiloso_descricao
+  type: VARCHAR
+  nullable: true
+  description: Coluna 'orcamento_sigiloso_descricao' (tipo VARCHAR)
+  silver_source: contratos
+  description_source: generico
+- name: modalidade_nome
+  type: VARCHAR
+  nullable: true
+  description: Modalidade de licitação
+  silver_source: compras
+  description_source: api_pncp
+- name: modo_disputa_nome
+  type: VARCHAR
+  nullable: true
+  description: Coluna 'modo_disputa_nome' (tipo VARCHAR)
+  silver_source: contratos
+  description_source: generico
+- name: amparo_descricao
+  type: VARCHAR
+  nullable: true
+  description: Coluna 'amparo_descricao' (tipo VARCHAR)
+  silver_source: compras
+  description_source: generico
+- name: amparo_nome
+  type: VARCHAR
+  nullable: true
+  description: Coluna 'amparo_nome' (tipo VARCHAR)
+  silver_source: compras
+  description_source: generico
+- name: amparo_codigo
+  type: BIGINT
+  nullable: true
+  description: Coluna 'amparo_codigo' (tipo BIGINT)
+  silver_source: compras
+  description_source: generico
+- name: srp
+  type: BOOLEAN
+  nullable: true
+  description: Coluna 'srp' (tipo BOOLEAN)
+  silver_source: contratos
+  description_source: generico
+- name: categoria_processo_nome
+  type: VARCHAR
+  nullable: true
+  description: Coluna 'categoria_processo_nome' (tipo VARCHAR)
+  silver_source: contratos
+  description_source: generico
+- name: objeto_contrato
+  type: VARCHAR
+  nullable: true
+  description: Descrição do objeto do contrato
+  silver_source: contratos
+  description_source: api_pncp
+- name: tipo_contrato_nome
+  type: VARCHAR
+  nullable: true
+  description: Coluna 'tipo_contrato_nome' (tipo VARCHAR)
+  silver_source: contratos
+  description_source: generico
+- name: valor_total_estimado
+  type: DOUBLE
+  nullable: true
+  description: Valor total estimado da compra
+  silver_source: contratos
+  description_source: api_pncp
+- name: valor_total_homologado
+  type: DOUBLE
+  nullable: true
+  description: Valor total homologado
+  silver_source: contratos
+  description_source: api_pncp
+- name: valor_inicial
+  type: DOUBLE
+  nullable: true
+  description: Valor inicial do contrato
+  silver_source: contratos
+  description_source: api_pncp
+- name: valor_parcela
+  type: DOUBLE
+  nullable: true
+  description: Coluna 'valor_parcela' (tipo DOUBLE)
+  silver_source: contratos
+  description_source: generico
+- name: valor_global
+  type: DOUBLE
+  nullable: true
+  description: Valor global do contrato
+  silver_source: contratos
+  description_source: api_pncp
+- name: valor_acumulado
+  type: DOUBLE
+  nullable: true
+  description: Coluna 'valor_acumulado' (tipo DOUBLE)
+  silver_source: contratos
+  description_source: generico
+- name: receita
+  type: BOOLEAN
+  nullable: true
+  description: Coluna 'receita' (tipo BOOLEAN)
+  silver_source: contratos
+  description_source: generico
+- name: numero_parcelas
+  type: BIGINT
+  nullable: true
+  description: Coluna 'numero_parcelas' (tipo BIGINT)
+  silver_source: contratos
+  description_source: generico
+- name: flag_missing_homologado
+  type: INTEGER
+  nullable: true
+  description: Indica se o campo 'homologado' está ausente/nulo (true=faltando)
+  silver_source: derivado (validação)
+  description_source: inferido_flag
+- name: flag_missing_abertura_encerramento
+  type: INTEGER
+  nullable: true
+  description: Indica se o campo 'abertura_encerramento' está ausente/nulo (true=faltando)
+  silver_source: derivado (validação)
+  description_source: inferido_flag
+- name: flag_missing_valor_inicial
+  type: INTEGER
+  nullable: true
+  description: Indica se o campo 'valor_inicial' está ausente/nulo (true=faltando)
+  silver_source: derivado (validação)
+  description_source: inferido_flag
+- name: flag_missing_data_assinatura
+  type: INTEGER
+  nullable: true
+  description: Indica se o campo 'data_assinatura' está ausente/nulo (true=faltando)
+  silver_source: derivado (validação)
+  description_source: inferido_flag
+- name: flag_data_assinatura_pos_publicacao
+  type: INTEGER
+  nullable: true
+  description: 'Flag de validação: data assinatura pos publicacao'
+  silver_source: derivado (validação)
+  description_source: inferido_flag
+- name: flag_sancao_vigente_assinatura
+  type: INTEGER
+  nullable: true
+  description: Flag relacionada a sanções do fornecedor
+  silver_source: derivado (validação)
+  description_source: inferido_flag
+- name: categorias_sancao_historico
+  type: VARCHAR
+  nullable: true
+  description: Categorias/origens de sancao (lista agregada)
+  silver_source: contratos
+  description_source: inferido_agregacao
+- name: origens_sancao_historico
+  type: VARCHAR
+  nullable: true
+  description: Categorias/origens de sancao (lista agregada)
+  silver_source: contratos
+  description_source: inferido_agregacao
+- name: total_sancoes_fornecedor
+  type: BIGINT
+  nullable: true
+  description: Total de sancoes fornecedor
+  silver_source: derivado (agregação)
+  description_source: inferido_total
+- name: empresa_razao_social
+  type: VARCHAR
+  nullable: true
+  description: Razão social da empresa (denormalizada para facilitar consultas)
+  silver_source: empresas
+  description_source: derivada
+- name: empresa_nome_fantasia
+  type: VARCHAR
+  nullable: true
+  description: Nome fantasia da empresa (da empresa contratada)
+  silver_source: empresas
+  description_source: inferido_prefixo
+- name: empresa_porte
+  type: VARCHAR
+  nullable: true
+  description: 'Porte da empresa: ME (Microempresa), EPP (Empresa de Pequeno Porte),
+    demais (da empresa contratada)'
+  silver_source: empresas
+  description_source: inferido_prefixo
+- name: empresa_codigo_porte
+  type: BIGINT
+  nullable: true
+  description: Código do porte da empresa (da empresa contratada)
+  silver_source: empresas
+  description_source: inferido_prefixo
+- name: empresa_porte_sigla
+  type: VARCHAR
+  nullable: true
+  description: 'Sigla do porte: MEI (Microempreendedor Individual), ME (Microempresa),
+    EPP (Empresa de Pequeno Porte), DEMAIS'
+  silver_source: empresas
+  description_source: derivada
+- name: empresa_limite_faturamento_anual
+  type: INTEGER
+  nullable: true
+  description: 'Limite de faturamento anual em reais conforme porte: MEI=R$81.000,
+    ME=R$360.000, EPP=R$4.800.000'
+  silver_source: empresas
+  description_source: derivada
+- name: empresa_natureza_juridica
+  type: VARCHAR
+  nullable: true
+  description: Descrição da natureza jurídica (SA, Ltda, MEI, etc) (da empresa contratada)
+  silver_source: empresas
+  description_source: inferido_prefixo
+- name: empresa_codigo_natureza_juridica
+  type: BIGINT
+  nullable: true
+  description: Código da natureza jurídica conforme tabela da Receita Federal (da
+    empresa contratada)
+  silver_source: empresas
+  description_source: inferido_prefixo
+- name: empresa_flag_publico
+  type: BOOLEAN
+  nullable: true
+  description: Indica se a empresa possui vínculo com poder público (true) ou é privada
+    (false)
+  silver_source: empresas
+  description_source: derivada
+- name: empresa_identificador_matriz_filial
+  type: BIGINT
+  nullable: true
+  description: 'Código identificador: 1=Matriz, 2=Filial (da empresa contratada)'
+  silver_source: empresas
+  description_source: inferido_prefixo
+- name: empresa_desc_matriz_filial
+  type: VARCHAR
+  nullable: true
+  description: Campo 'desc_matriz_filial' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: empresa_situacao_cadastral
+  type: BIGINT
+  nullable: true
+  description: Código da situação cadastral (da empresa contratada)
+  silver_source: empresas
+  description_source: inferido_prefixo
+- name: empresa_desc_situacao_cadastral
+  type: VARCHAR
+  nullable: true
+  description: Campo 'desc_situacao_cadastral' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: empresa_data_situacao_cadastral_dt
+  type: DATE
+  nullable: true
+  description: Campo 'data_situacao_cadastral_dt' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: empresa_data_inicio_atividade_dt
+  type: DATE
+  nullable: true
+  description: Campo 'data_inicio_atividade_dt' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: empresa_cnae_subclasse
+  type: BIGINT
+  nullable: true
+  description: Campo 'cnae_subclasse' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: empresa_cnae_subclasse_desc
+  type: VARCHAR
+  nullable: true
+  description: Campo 'cnae_subclasse_desc' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: empresa_cnae_classe
+  type: BIGINT
+  nullable: true
+  description: Código CNAE Classe (4 dígitos) - segundo nível de agregação da atividade
+    econômica
+  silver_source: empresas
+  description_source: derivada
+- name: empresa_cnae_classe_desc
+  type: VARCHAR
+  nullable: true
+  description: Descrição da CNAE Classe
+  silver_source: empresas
+  description_source: derivada
+- name: empresa_cnae_grupo
+  type: BIGINT
+  nullable: true
+  description: Código CNAE Grupo (3 dígitos) - terceiro nível de agregação da atividade
+    econômica
+  silver_source: empresas
+  description_source: derivada
+- name: empresa_cnae_grupo_desc
+  type: VARCHAR
+  nullable: true
+  description: Descrição da CNAE Grupo
+  silver_source: empresas
+  description_source: derivada
+- name: empresa_cnae_divisao
+  type: BIGINT
+  nullable: true
+  description: Código CNAE Divisão (2 dígitos) - quarto nível de agregação da atividade
+    econômica
+  silver_source: empresas
+  description_source: derivada
+- name: empresa_cnae_divisao_desc
+  type: VARCHAR
+  nullable: true
+  description: Descrição da CNAE Divisão
+  silver_source: empresas
+  description_source: derivada
+- name: empresa_cnae_secao
+  type: VARCHAR
+  nullable: true
+  description: Código CNAE Seção (1 letra) - nível mais agregado da atividade econômica
+  silver_source: empresas
+  description_source: derivada
+- name: empresa_cnae_secao_desc
+  type: VARCHAR
+  nullable: true
+  description: Descrição da CNAE Seção
+  silver_source: empresas
+  description_source: derivada
+- name: empresa_uf
+  type: VARCHAR
+  nullable: true
+  description: Sigla da Unidade Federativa (estado) (da empresa contratada)
+  silver_source: empresas
+  description_source: inferido_prefixo
+- name: empresa_municipio
+  type: VARCHAR
+  nullable: true
+  description: Nome do município (da empresa contratada)
+  silver_source: empresas
+  description_source: inferido_prefixo
+- name: empresa_capital_social
+  type: DOUBLE
+  nullable: true
+  description: Capital social da empresa em reais (da empresa contratada)
+  silver_source: empresas
+  description_source: inferido_prefixo
+- name: empresa_opcao_simples
+  type: BOOLEAN
+  nullable: true
+  description: Campo 'opcao_simples' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: empresa_opcao_mei
+  type: BOOLEAN
+  nullable: true
+  description: Campo 'opcao_mei' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: empresa_total_socios
+  type: BIGINT
+  nullable: true
+  description: Campo 'total_socios' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: empresa_lista_socios
+  type: VARCHAR
+  nullable: true
+  description: Campo 'lista_socios' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: empresa_lista_cpf_cnpj_socios
+  type: VARCHAR
+  nullable: true
+  description: Campo 'lista_cpf_cnpj_socios' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: empresa_total_cnaes_secundarios
+  type: BIGINT
+  nullable: true
+  description: Campo 'total_cnaes_secundarios' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: empresa_lista_cnaes_secundarios
+  type: VARCHAR
+  nullable: true
+  description: Campo 'lista_cnaes_secundarios' da empresa contratada
+  silver_source: empresas
+  description_source: inferido_generico
+- name: qsa_has_shared_partner
+  type: INTEGER
+  nullable: true
+  description: 'Métrica do Quadro de Sócios e Administradores: has shared partner'
+  silver_source: empresas_qsa (agregado)
+  description_source: inferido_qsa
+- name: qsa_partner_in_sancoes
+  type: INTEGER
+  nullable: true
+  description: 'Métrica do Quadro de Sócios e Administradores: partner in sancoes'
+  silver_source: empresas_qsa (agregado)
+  description_source: inferido_qsa

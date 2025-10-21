@@ -1,0 +1,157 @@
+{
+  "layer": "bronze",
+  "description": "Dados brutos das APIs (sem transformação)",
+  "created_at": "2025-10-20T14:30:16.847616",
+  "database": "data/contratos.duckdb",
+  "sources": [
+    {
+      "table": "contratos",
+      "api": "PNCP Contratos",
+      "endpoint": "https://pncp.gov.br/api/consulta/v1/contratos",
+      "parametros": {
+        "dataInicial": "2024-01-01",
+        "dataFinal": "2024-12-31",
+        "codigoUnidadeCompradora": "SC*"
+      },
+      "extraction_date": null,
+      "source_files": "data_output_v2/contratos/*.jsonl.gz",
+      "registros": {
+        "total_bruto": 802673,
+        "sucesso": 802673,
+        "falha": 0,
+        "taxa_sucesso_pct": 100.0
+      },
+      "campos_mantidos": "TODOS (bronze preserva estrutura original)",
+      "observacoes": "Inclui registros com ok=false para auditoria"
+    },
+    {
+      "table": "compras_pncp",
+      "api": "PNCP Compras",
+      "endpoint": "https://pncp.gov.br/api/consulta/v1/compras/{numeroControlePncpCompra}",
+      "parametros": {
+        "numeroControlePncpCompra": "extraído de contratos"
+      },
+      "extraction_date": "2025-10-14T13:31:41.101615+00:00",
+      "source_files": "data_output_v2/compras_pncp/*.jsonl.gz",
+      "registros": {
+        "total_bruto": 834854,
+        "sucesso": 32093,
+        "falha": 802761,
+        "taxa_sucesso_pct": 3.84
+      },
+      "campos_mantidos": "TODOS (bronze preserva estrutura original)",
+      "observacoes": "Inclui registros com ok=false para auditoria"
+    },
+    {
+      "table": "cnpj_brasilapi",
+      "api": "BrasilAPI CNPJ",
+      "endpoint": "https://brasilapi.com.br/api/cnpj/v1/{cnpj}",
+      "parametros": {
+        "cnpj": "extraído de ni_fornecedor (contratos)"
+      },
+      "extraction_date": "2025-10-14T14:50:28.281666+00:00",
+      "source_files": "data_output_v2/cnpj_enriquecimento/*.jsonl.gz",
+      "registros": {
+        "total_bruto": 18822,
+        "sucesso": 18792,
+        "falha": 30,
+        "taxa_sucesso_pct": 99.84
+      },
+      "campos_mantidos": "TODOS (bronze preserva estrutura original)",
+      "observacoes": "Inclui registros com ok=false para auditoria"
+    },
+    {
+      "table": "pt_cnep",
+      "api": "Portal Transparência - CNEP",
+      "endpoint": "https://api.portaldatransparencia.gov.br/api-de-dados/cnep",
+      "parametros": {
+        "pagina": "1-N",
+        "cpfCnpj": "fornecedores SC"
+      },
+      "extraction_date": "2025-10-13T14:19:27.041944+00:00",
+      "source_files": "data_output_v2/sancoes/cnep/*.jsonl.gz",
+      "registros": {
+        "total_bruto": 21158,
+        "sucesso": 21158,
+        "falha": 0,
+        "taxa_sucesso_pct": 100.0
+      },
+      "campos_mantidos": "TODOS (bronze preserva estrutura original)",
+      "observacoes": "Inclui registros com ok=false para auditoria"
+    },
+    {
+      "table": "pt_ceis",
+      "api": "Portal Transparência - CEIS",
+      "endpoint": "https://api.portaldatransparencia.gov.br/api-de-dados/ceis",
+      "parametros": {
+        "pagina": "1-N",
+        "cpfCnpj": "fornecedores SC"
+      },
+      "extraction_date": "2025-10-13T21:36:25.946106+00:00",
+      "source_files": "data_output_v2/sancoes/ceis/*.jsonl.gz",
+      "registros": {
+        "total_bruto": 21159,
+        "sucesso": 21159,
+        "falha": 0,
+        "taxa_sucesso_pct": 100.0
+      },
+      "campos_mantidos": "TODOS (bronze preserva estrutura original)",
+      "observacoes": "Inclui registros com ok=false para auditoria"
+    },
+    {
+      "table": "pt_ceaf",
+      "api": "Portal Transparência - CEAF",
+      "endpoint": "https://api.portaldatransparencia.gov.br/api-de-dados/ceaf",
+      "parametros": {
+        "pagina": "1-N"
+      },
+      "extraction_date": "2025-10-13T14:09:57.205778+00:00",
+      "source_files": "data_output_v2/sancoes/ceaf/*.jsonl.gz",
+      "registros": {
+        "total_bruto": 2369,
+        "sucesso": 2369,
+        "falha": 0,
+        "taxa_sucesso_pct": 100.0
+      },
+      "campos_mantidos": "TODOS (bronze preserva estrutura original)",
+      "observacoes": "Inclui registros com ok=false para auditoria"
+    },
+    {
+      "table": "pt_cepim",
+      "api": "Portal Transparência - CEPIM",
+      "endpoint": "https://api.portaldatransparencia.gov.br/api-de-dados/cepim",
+      "parametros": {
+        "pagina": "1-N",
+        "cnpj": "fornecedores PJ SC"
+      },
+      "extraction_date": "2025-10-13T14:29:58.677170+00:00",
+      "source_files": "data_output_v2/sancoes/cepim/*.jsonl.gz",
+      "registros": {
+        "total_bruto": 18789,
+        "sucesso": 18789,
+        "falha": 0,
+        "taxa_sucesso_pct": 100.0
+      },
+      "campos_mantidos": "TODOS (bronze preserva estrutura original)",
+      "observacoes": "Inclui registros com ok=false para auditoria"
+    },
+    {
+      "table": "pt_acordos_leniencia",
+      "api": "Portal Transparência - Acordos Leniência",
+      "endpoint": "https://api.portaldatransparencia.gov.br/api-de-dados/acordos-leniencia",
+      "parametros": {
+        "pagina": "1-N"
+      },
+      "extraction_date": "2025-10-04T01:42:56.079392+00:00",
+      "source_files": "data_output_v2/sancoes/acordos/*.jsonl.gz",
+      "registros": {
+        "total_bruto": 17843,
+        "sucesso": 17843,
+        "falha": 0,
+        "taxa_sucesso_pct": 100.0
+      },
+      "campos_mantidos": "TODOS (bronze preserva estrutura original)",
+      "observacoes": "Inclui registros com ok=false para auditoria"
+    }
+  ]
+}

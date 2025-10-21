@@ -1,0 +1,92 @@
+Nome da Coluna,Descrição,Fonte Original,Tipo,Observações
+`numero_controle_pncp`,Número de controle PNCP do contrato,PNCP,VARCHAR,Chave de join
+`numero_controle_pncp_compra`,Número de controle PNCP usado como parâmetro da requisição,PNCP,VARCHAR,Chave de join
+`sequencial_contrato`,Coluna 'sequencial_contrato' (tipo BIGINT),PNCP,BIGINT,
+`ano_contrato`,Coluna 'ano_contrato' (tipo BIGINT),PNCP,BIGINT,
+`data_assinatura_dt`,Data de assinatura do contrato,PNCP,DATE,Formato DATE
+`data_vigencia_inicio_dt`,Data de início de vigência,PNCP,DATE,Formato DATE
+`data_vigencia_fim_dt`,Data de término de vigência,PNCP,DATE,Formato DATE
+`data_publicacao_pncp_contrato_ts`,Coluna 'data_publicacao_pncp_contrato_ts' (tipo TIMESTAMP),PNCP,TIMESTAMP,Formato TIMESTAMP
+`data_atualizacao_contrato_ts`,Coluna 'data_atualizacao_contrato_ts' (tipo TIMESTAMP),PNCP,TIMESTAMP,Formato TIMESTAMP
+`data_atualizacao_global_contrato_ts`,Coluna 'data_atualizacao_global_contrato_ts' (tipo TIMESTAMP),PNCP,TIMESTAMP,Formato TIMESTAMP
+`data_abertura_proposta_ts`,Coluna 'data_abertura_proposta_ts' (tipo TIMESTAMP),PNCP,TIMESTAMP,Formato TIMESTAMP
+`data_encerramento_proposta_ts`,Coluna 'data_encerramento_proposta_ts' (tipo TIMESTAMP),PNCP,TIMESTAMP,Formato TIMESTAMP
+`data_publicacao_pncp_compra_ts`,Coluna 'data_publicacao_pncp_compra_ts' (tipo TIMESTAMP),PNCP,TIMESTAMP,Formato TIMESTAMP
+`data_inclusao_compra_ts`,Coluna 'data_inclusao_compra_ts' (tipo TIMESTAMP),PNCP,TIMESTAMP,Formato TIMESTAMP
+`data_atualizacao_compra_ts`,Coluna 'data_atualizacao_compra_ts' (tipo TIMESTAMP),PNCP,TIMESTAMP,Formato TIMESTAMP
+`data_atualizacao_global_compra_ts`,Coluna 'data_atualizacao_global_compra_ts' (tipo TIMESTAMP),PNCP,TIMESTAMP,Formato TIMESTAMP
+`orgao_cnpj`,CNPJ do órgão contratante,PNCP,VARCHAR,
+`orgao_razao_social`,Razão social do órgão contratante,PNCP,VARCHAR,
+`orgao_poder_id`,"Código do poder: L=Legislativo, E=Executivo, J=Judiciário",PNCP,VARCHAR,
+`orgao_esfera_id`,"Código da esfera: F=Federal, E=Estadual, M=Municipal, D=Distrital",PNCP,VARCHAR,
+`unidade_uf_sigla`,Sigla da UF da unidade,PNCP,VARCHAR,
+`unidade_municipio_nome`,Nome do município da unidade,PNCP,VARCHAR,
+`unidade_codigo_ibge`,Código IBGE do município,PNCP,VARCHAR,
+`ni_fornecedor`,Número de identificação do fornecedor (CPF/CNPJ),PNCP,VARCHAR,
+`tipo_doc_fornecedor`,"Tipo de documento: F=Pessoa Física (CPF 11 dígitos), J=Pessoa Jurídica (CNPJ 14 dígitos), OUTRO=inválido",PNCP,VARCHAR,
+`nome_razao_social_fornecedor`,Nome ou razão social do fornecedor,PNCP,VARCHAR,
+`tipo_instrumento_convocatorio_nome`,Coluna 'tipo_instrumento_convocatorio_nome' (tipo VARCHAR),PNCP,VARCHAR,
+`orcamento_sigiloso_descricao`,Coluna 'orcamento_sigiloso_descricao' (tipo VARCHAR),PNCP,VARCHAR,
+`modalidade_nome`,Modalidade de licitação,PNCP,VARCHAR,
+`modo_disputa_nome`,Coluna 'modo_disputa_nome' (tipo VARCHAR),PNCP,VARCHAR,
+`amparo_descricao`,Coluna 'amparo_descricao' (tipo VARCHAR),PNCP,VARCHAR,
+`amparo_nome`,Coluna 'amparo_nome' (tipo VARCHAR),PNCP,VARCHAR,
+`amparo_codigo`,Coluna 'amparo_codigo' (tipo BIGINT),PNCP,BIGINT,
+`srp`,Coluna 'srp' (tipo BOOLEAN),PNCP,BOOLEAN,
+`categoria_processo_nome`,Coluna 'categoria_processo_nome' (tipo VARCHAR),PNCP,VARCHAR,
+`objeto_contrato`,Descrição do objeto do contrato,PNCP,VARCHAR,
+`tipo_contrato_nome`,Coluna 'tipo_contrato_nome' (tipo VARCHAR),PNCP,VARCHAR,
+`valor_total_estimado`,Valor total estimado da compra,PNCP,DOUBLE,
+`valor_total_homologado`,Valor total homologado,PNCP,DOUBLE,
+`valor_inicial`,Valor inicial do contrato,PNCP,DOUBLE,
+`valor_parcela`,Coluna 'valor_parcela' (tipo DOUBLE),PNCP,DOUBLE,
+`valor_global`,Valor global do contrato,PNCP,DOUBLE,
+`valor_acumulado`,Coluna 'valor_acumulado' (tipo DOUBLE),PNCP,DOUBLE,
+`receita`,Coluna 'receita' (tipo BOOLEAN),PNCP,BOOLEAN,
+`numero_parcelas`,Coluna 'numero_parcelas' (tipo BIGINT),PNCP,BIGINT,
+`flag_missing_homologado`,Indica se o campo 'homologado' está ausente/nulo (true=faltando),Calculado,INTEGER,Flag booleana
+`flag_missing_abertura_encerramento`,Indica se o campo 'abertura_encerramento' está ausente/nulo (true=faltando),Calculado,INTEGER,Flag booleana
+`flag_missing_valor_inicial`,Indica se o campo 'valor_inicial' está ausente/nulo (true=faltando),Calculado,INTEGER,Flag booleana
+`flag_missing_data_assinatura`,Indica se o campo 'data_assinatura' está ausente/nulo (true=faltando),Calculado,INTEGER,Flag booleana
+`flag_data_assinatura_pos_publicacao`,Flag de validação: data assinatura pos publicacao,Calculado,INTEGER,Flag booleana
+`flag_sancao_vigente_assinatura`,Flag relacionada a sanções do fornecedor,Calculado,INTEGER,Flag booleana
+`categorias_sancao_historico`,Categorias/origens de sancao (lista agregada),PNCP,VARCHAR,Lista delimitada por ;
+`origens_sancao_historico`,Categorias/origens de sancao (lista agregada),PNCP,VARCHAR,Lista delimitada por ;
+`total_sancoes_fornecedor`,Total de sancoes fornecedor,Calculado,BIGINT,
+`empresa_razao_social`,Razão social da empresa (denormalizada para facilitar consultas),Receita,VARCHAR,
+`empresa_nome_fantasia`,Nome fantasia da empresa (da empresa contratada),Receita,VARCHAR,
+`empresa_porte`,"Porte da empresa: ME (Microempresa), EPP (Empresa de Pequeno Porte), demais (da empresa contratada)",Receita,VARCHAR,
+`empresa_codigo_porte`,Código do porte da empresa (da empresa contratada),Receita,BIGINT,
+`empresa_porte_sigla`,"Sigla do porte: MEI (Microempreendedor Individual), ME (Microempresa), EPP (Empresa de Pequeno Porte), DEMAIS",Receita,VARCHAR,
+`empresa_limite_faturamento_anual`,"Limite de faturamento anual em reais conforme porte: MEI=R$81.000, ME=R$360.000, EPP=R$4.800.000",Receita,INTEGER,
+`empresa_natureza_juridica`,"Descrição da natureza jurídica (SA, Ltda, MEI, etc) (da empresa contratada)",Receita,VARCHAR,
+`empresa_codigo_natureza_juridica`,Código da natureza jurídica conforme tabela da Receita Federal (da empresa contratada),Receita,BIGINT,
+`empresa_flag_publico`,Indica se a empresa possui vínculo com poder público (true) ou é privada (false),Receita,BOOLEAN,Flag booleana
+`empresa_identificador_matriz_filial`,"Código identificador: 1=Matriz, 2=Filial (da empresa contratada)",Receita,BIGINT,
+`empresa_desc_matriz_filial`,Campo 'desc_matriz_filial' da empresa contratada,Receita,VARCHAR,
+`empresa_situacao_cadastral`,Código da situação cadastral (da empresa contratada),Receita,BIGINT,
+`empresa_desc_situacao_cadastral`,Campo 'desc_situacao_cadastral' da empresa contratada,Receita,VARCHAR,
+`empresa_data_situacao_cadastral_dt`,Campo 'data_situacao_cadastral_dt' da empresa contratada,Receita,DATE,Formato DATE
+`empresa_data_inicio_atividade_dt`,Campo 'data_inicio_atividade_dt' da empresa contratada,Receita,DATE,Formato DATE
+`empresa_cnae_subclasse`,Campo 'cnae_subclasse' da empresa contratada,Receita,BIGINT,
+`empresa_cnae_subclasse_desc`,Campo 'cnae_subclasse_desc' da empresa contratada,Receita,VARCHAR,
+`empresa_cnae_classe`,Código CNAE Classe (4 dígitos) - segundo nível de agregação da atividade econômica,Receita,BIGINT,
+`empresa_cnae_classe_desc`,Descrição da CNAE Classe,Receita,VARCHAR,
+`empresa_cnae_grupo`,Código CNAE Grupo (3 dígitos) - terceiro nível de agregação da atividade econômica,Receita,BIGINT,
+`empresa_cnae_grupo_desc`,Descrição da CNAE Grupo,Receita,VARCHAR,
+`empresa_cnae_divisao`,Código CNAE Divisão (2 dígitos) - quarto nível de agregação da atividade econômica,Receita,BIGINT,
+`empresa_cnae_divisao_desc`,Descrição da CNAE Divisão,Receita,VARCHAR,
+`empresa_cnae_secao`,Código CNAE Seção (1 letra) - nível mais agregado da atividade econômica,Receita,VARCHAR,
+`empresa_cnae_secao_desc`,Descrição da CNAE Seção,Receita,VARCHAR,
+`empresa_uf`,Sigla da Unidade Federativa (estado) (da empresa contratada),Receita,VARCHAR,
+`empresa_municipio`,Nome do município (da empresa contratada),Receita,VARCHAR,
+`empresa_capital_social`,Capital social da empresa em reais (da empresa contratada),Receita,DOUBLE,
+`empresa_opcao_simples`,Campo 'opcao_simples' da empresa contratada,Receita,BOOLEAN,
+`empresa_opcao_mei`,Campo 'opcao_mei' da empresa contratada,Receita,BOOLEAN,
+`empresa_total_socios`,Campo 'total_socios' da empresa contratada,Receita,BIGINT,
+`empresa_lista_socios`,Campo 'lista_socios' da empresa contratada,Receita,VARCHAR,Lista delimitada por ;
+`empresa_lista_cpf_cnpj_socios`,Campo 'lista_cpf_cnpj_socios' da empresa contratada,Receita,VARCHAR,Lista delimitada por ;
+`empresa_total_cnaes_secundarios`,Campo 'total_cnaes_secundarios' da empresa contratada,Receita,BIGINT,
+`empresa_lista_cnaes_secundarios`,Campo 'lista_cnaes_secundarios' da empresa contratada,Receita,VARCHAR,Lista delimitada por ;
+`qsa_has_shared_partner`,Métrica do Quadro de Sócios e Administradores: has shared partner,Receita (agregado),INTEGER,
+`qsa_partner_in_sancoes`,Métrica do Quadro de Sócios e Administradores: partner in sancoes,Receita (agregado),INTEGER,

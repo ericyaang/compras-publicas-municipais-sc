@@ -1,0 +1,69 @@
+{
+  "layer": "gold",
+  "description": "One Big Table (OBT) desnormalizada para análise",
+  "created_at": "2025-10-20T14:29:00.145175",
+  "table": "obt_sc_m_contratos",
+  "row_count": 802673,
+  "columns_count": 91,
+  "registros": {
+    "total": 802673,
+    "fonte": "JOIN de 6 tabelas Silver"
+  },
+  "silver_sources": [
+    "contratos",
+    "empresas",
+    "compras",
+    "sancoes_consolidado",
+    "empresas_qsa",
+    "empresas_cnaes_secundarios"
+  ],
+  "transformacoes": [
+    "LEFT JOIN contratos ← compras (numero_controle_pncp_compra)",
+    "LEFT JOIN contratos ← empresas (ni_fornecedor)",
+    "LEFT JOIN contratos ← sancoes_consolidado (ni_fornecedor)",
+    "Agregação QSA (total_socios, lista_socios)",
+    "Agregação CNAEs secundários (total_cnaes, lista_cnaes)",
+    "Flags de qualidade (missing_*, data_inconsistente)",
+    "Flags de sanções (sancao_vigente, total_sancoes)",
+    "Vínculos QSA (has_shared_partner, partner_in_sancoes)"
+  ],
+  "campos_adicionados": [
+    {
+      "campo": "flag_missing_*",
+      "tipo": "derivado",
+      "descricao": "Flags de completude para campos críticos"
+    },
+    {
+      "campo": "flag_data_assinatura_pos_publicacao",
+      "tipo": "derivado",
+      "descricao": "Flag de inconsistência temporal"
+    },
+    {
+      "campo": "flag_sancao_vigente_assinatura",
+      "tipo": "derivado",
+      "descricao": "Indica sanção ativa na data de assinatura"
+    },
+    {
+      "campo": "total_sancoes_fornecedor",
+      "tipo": "agregado",
+      "descricao": "Total de sanções do fornecedor (histórico)"
+    },
+    {
+      "campo": "categorias_sancao_historico",
+      "tipo": "agregado",
+      "descricao": "Lista de categorias de sanções"
+    },
+    {
+      "campo": "qsa_has_shared_partner",
+      "tipo": "derivado",
+      "descricao": "Flag de sócio compartilhado entre empresas"
+    },
+    {
+      "campo": "qsa_partner_in_sancoes",
+      "tipo": "derivado",
+      "descricao": "Flag de sócio presente em sanções"
+    }
+  ],
+  "campos_descartados": "Nenhum (OBT mantém todas colunas relevantes)",
+  "total_colunas": 91
+}

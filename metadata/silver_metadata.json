@@ -1,0 +1,181 @@
+{
+  "layer": "silver",
+  "description": "Dados normalizados e limpos (snake_case, tipos corretos)",
+  "created_at": "2025-10-20T14:30:16.957242",
+  "database": "data/contratos_silver.duckdb",
+  "transformations": [
+    {
+      "table": "contratos",
+      "bronze_source": "contratos",
+      "registros": {
+        "silver_final": 802673,
+        "descricao_filtros": "Nenhum (mantém todos registros)"
+      },
+      "transformacoes": [
+        "Normalização camelCase → snake_case",
+        "Conversão de datas (TRY_CAST)",
+        "Formatação de ni_fornecedor (apenas dígitos)",
+        "Derivação de tipo_doc_fornecedor (F/J/OUTRO)"
+      ],
+      "campos_descartados": [
+        {
+          "campo": "usuarioNome",
+          "motivo": "Mantido no Silver mas não utilizado no Gold",
+          "disponivel": true
+        },
+        {
+          "campo": "identificadorCipi",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (baixa cobertura)",
+          "disponivel": true
+        },
+        {
+          "campo": "urlCipi",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (baixa cobertura)",
+          "disponivel": true
+        }
+      ]
+    },
+    {
+      "table": "compras",
+      "bronze_source": "compras_pncp",
+      "registros": {
+        "silver_final": 32093,
+        "descricao_filtros": "WHERE ok = true (descarta falhas de API)"
+      },
+      "transformacoes": [
+        "Normalização camelCase → snake_case",
+        "Conversão de timestamps",
+        "COALESCE de campos de órgão/unidade"
+      ],
+      "campos_descartados": []
+    },
+    {
+      "table": "empresas",
+      "bronze_source": "cnpj_brasilapi",
+      "registros": {
+        "silver_final": 18792,
+        "descricao_filtros": "WHERE cnpj IS NOT NULL"
+      },
+      "transformacoes": [
+        "Extração de campos aninhados",
+        "Conversão de datas",
+        "Preservação de estrutura hierárquica CNAE"
+      ],
+      "campos_descartados": [
+        {
+          "campo": "logradouro",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (análise focada em município/UF)",
+          "disponivel": true
+        },
+        {
+          "campo": "numero",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (endereço completo disponível se necessário)",
+          "disponivel": true
+        },
+        {
+          "campo": "complemento",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (endereço completo disponível se necessário)",
+          "disponivel": true
+        },
+        {
+          "campo": "bairro",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (granularidade excessiva para análise atual)",
+          "disponivel": true
+        },
+        {
+          "campo": "cep",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (análise geográfica usa código IBGE)",
+          "disponivel": true
+        },
+        {
+          "campo": "ddd_telefone_1",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (contato não relevante para análise atual)",
+          "disponivel": true
+        },
+        {
+          "campo": "ddd_telefone_2",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (contato não relevante para análise atual)",
+          "disponivel": true
+        },
+        {
+          "campo": "ddd_fax",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (tecnologia obsoleta)",
+          "disponivel": true
+        },
+        {
+          "campo": "email",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (privacidade e baixa qualidade)",
+          "disponivel": true
+        },
+        {
+          "campo": "qualificacao_do_responsavel",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (não necessário para análise atual)",
+          "disponivel": true
+        },
+        {
+          "campo": "ente_federativo_responsavel",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (específico de entidades públicas)",
+          "disponivel": true
+        }
+      ]
+    },
+    {
+      "table": "empresas_qsa",
+      "bronze_source": "cnpj_brasilapi",
+      "registros": {
+        "silver_final": 30177,
+        "descricao_filtros": "WHERE qsa IS NOT NULL AND qsa != []"
+      },
+      "transformacoes": [
+        "UNNEST de array qsa (desnormalização)",
+        "Normalização de nomes (UPPER, transliteração)",
+        "Regex para limpeza de caracteres especiais"
+      ],
+      "campos_descartados": []
+    },
+    {
+      "table": "empresas_cnaes_secundarios",
+      "bronze_source": "cnpj_brasilapi",
+      "registros": {
+        "silver_final": 156104,
+        "descricao_filtros": "WHERE cnaes_secundarios IS NOT NULL AND cnaes_secundarios != []"
+      },
+      "transformacoes": [
+        "UNNEST de array cnaes_secundarios",
+        "Extração de código e descrição"
+      ],
+      "campos_descartados": []
+    },
+    {
+      "table": "sancoes_consolidado",
+      "bronze_source": "pt_cnep + pt_ceis + pt_ceaf + pt_cepim + pt_acordos_leniencia",
+      "registros": {
+        "silver_final": 31262,
+        "descricao_filtros": "WHERE ok = true AND cpf_ou_cnpj IS NOT NULL"
+      },
+      "transformacoes": [
+        "Consolidação de 5 APIs em 1 tabela",
+        "Normalização de CPF/CNPJ (apenas dígitos)",
+        "Conversão de datas string → DATE",
+        "Padronização de campos entre APIs"
+      ],
+      "campos_descartados": [
+        {
+          "campo": "detalhes_publicacao",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (texto longo não estruturado)",
+          "disponivel": true
+        },
+        {
+          "campo": "endereço_orgao_sancionador",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (não relevante para análise atual)",
+          "disponivel": true
+        },
+        {
+          "campo": "telefone_contato",
+          "motivo": "Mantido no Silver mas não utilizado no Gold (não relevante para análise atual)",
+          "disponivel": true
+        }
+      ]
+    }
+  ]
+}
